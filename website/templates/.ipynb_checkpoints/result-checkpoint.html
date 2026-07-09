@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinical Diagnostic Report</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container result-container">
+        <header class="report-header">
+            <a href="/" class="btn btn-secondary">← Upload New Scan</a>
+            <div class="badge">AI Diagnostic Report</div>
+        </header>
+
+        <section class="summary-card">
+            <div class="summary-details">
+                <h2>Primary Clinical Finding: <span class="highlight">{{ prediction }}</span></h2>
+                <h3>Model Confidence: <span class="confidence-text">{{ confidence }}%</span></h3>
+                <p style="color: #718096; margin-top: 10px;">Target Modality: {{ scan_type }}</p>
+            </div>
+        </section>
+
+        <section class="visuals-grid">
+            <div class="visual-card">
+                <h3>Original Patient Scan</h3>
+                <div class="img-wrapper">
+                    <img src="{{ url_for('static', filename='uploads/' + original_img) }}" alt="Original Patient Scan">
+                </div>
+            </div>
+            <div class="visual-card">
+                <h3>AI Attention Map (Grad-CAM)</h3>
+                <div class="img-wrapper">
+                    <img src="{{ url_for('static', filename='uploads/' + heatmap_img) }}" alt="Grad-CAM Visualization">
+                </div>
+                <p class="caption">Red areas designate regional visual anomalies where the deep network focused its mathematical decision matrices.</p>
+            </div>
+        </section>
+    </div>
+</body>
+</html>
